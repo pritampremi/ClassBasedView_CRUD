@@ -1,0 +1,27 @@
+{% extends 'app/base.html' %}
+
+{% block title %}
+    <title>School Detail</title>
+{% endblock %}
+
+{% block content %}
+
+    <div class="card w-50 m-auto mt-5 shadow-lg text-center">
+        <div class="card-head p-2 bg-secondary text-white">
+            <h1>School Details</h1>
+        </div>
+
+        <div class="card-body">
+            <ul>
+                <h4>Name : {{ scobjects.name }}</h4>
+                <h4>Principal : {{ scobjects.principal }}</h4>
+                <h4>Location : {{ scobjects.location }}</h4>
+            </ul>
+            <a href="{% url 'SchoolUpdate' pk=scobjects.pk %}" class="btn btn-warning mt-2">Update School</a>
+            <a href="{% url 'SchoolDelete' pk=scobjects.pk %}" class="btn btn-danger ms-2 mt-2">Delete School</a>
+            <br>
+            <a class="btn btn-outline-primary mt-4">Student Details</a>
+        </div>
+    </div>
+
+{% endblock %}

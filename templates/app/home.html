@@ -1,0 +1,19 @@
+{% extends 'app/base.html' %}
+
+{% block title %}
+    <title>Home</title>
+{% endblock %}
+
+{% block content %}
+
+   <section class="text-center py-5">
+    <div class="container">
+      <h1 class="display-4">Discover the Best Schools for Your Child</h1>
+      <p class="lead">Search, compare, and select schools across your city - all in one place.</p>
+      <a href="{% url 'SchoolList' %}" class="btn btn-primary btn-lg mt-3">School List</a>
+    </div>
+  </section>
+
+
+
+{% endblock %}

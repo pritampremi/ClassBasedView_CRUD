@@ -1,0 +1,32 @@
+{% extends 'app/base.html' %}
+
+{% block title %}
+    <title>School Form</title>
+{% endblock %}
+
+{% block content %}
+
+    <div class="card w-50 m-auto mt-5 shadow-lg text-center">
+        <div class="card-head p-2 bg-secondary text-white">
+            {% if form.instance.pk %}
+                <h1>School Update Form</h1>
+            {% else %}
+                <h1>School Create Form</h1>
+            {% endif %}
+        </div>
+
+        <div class="card-body">
+            <form method="POST">
+                {% csrf_token %}
+                    {{form.as_p}}
+
+                {% if form.instance.pk %}
+                    <button type="submit" class="btn btn-success">Update</button>
+                {% else %}
+                    <button type="submit" class="btn btn-success">Create</button>
+                {% endif %}
+            </form>       
+        </div>
+    </div>
+
+{% endblock %}

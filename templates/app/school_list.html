@@ -1,0 +1,23 @@
+{% extends 'app/base.html' %}
+
+{% block title %}
+    <title>School List</title>
+{% endblock %}
+
+{% block content %}
+
+    <div class="card w-50 m-auto mt-5 shadow-lg text-center">
+        <div class="card-head p-2 bg-secondary text-white">
+            <h1>School List</h1>
+        </div>
+
+        <div class="card-body">
+            <ul>
+                {% for sco in schoolobjects %}
+                    <h3><a href="{{sco.pk}}" class="link-underline link-underline-opacity-0">{{sco.name}}</a></h3>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+{% endblock %}
